@@ -1,1 +1,1 @@
-Welcome to the painless-redux wiki!
+Here you can find more detailed documentation, api reference and recipes 
