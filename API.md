@@ -1,4 +1,4 @@
 
-## main factories
-| name | Arguments | Description
+### main factories
+| name | arguments | description
 |------------------------------------|-------------------|--------------|
