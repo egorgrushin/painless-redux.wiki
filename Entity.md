@@ -40,7 +40,7 @@ This is the main class that you will use to manipulate and store entity's instan
   * [changeListRemote$](#changeListRemote_observable)
   * [removeRemote$](#removeRemote_observable)
 
-Get methods:
+### Get methods:
 
 <a name="getLoadingState_observable"></a>
 
@@ -116,7 +116,7 @@ getAll$(): Observable<T[] | undefined>;
 getPages$(): Observable<Page[]>;
 ```
 
-Dispatch methods:
+### Dispatch methods:
 
 <a name="add"></a>
 
@@ -290,7 +290,7 @@ affectLoadingStateByConfigOrId(
 ): AffectLoadingStateFactory;
 ```
 
-Mixed methods (Get + Dispatch methods combinations):
+### Mixed methods (Get + Dispatch methods combinations):
 
 <a name="config"></a>
 
