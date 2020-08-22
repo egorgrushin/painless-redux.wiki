@@ -15,7 +15,7 @@ const createPainlessRedux = (
 
 It creates a main instance of painless-redux store. It returns `PainlessRedux`
 
-`rxStore: RxStore` - instance of your redux store. It must be reactive. @ngrx/store fits perfectly. Types: [RxStore](https://github.com/egorgrushin/painless-redux/wiki/Types-References#RxStore)
+`rxStore: RxStore` - instance of your redux store. It must be reactive. @ngrx/store fits perfectly. Types: [RxStore](https://github.com/egorgrushin/painless-redux/blob/e6ee47601a6da67574f1611f161e3b107bb684ab/src/system-types.ts#L13)
 
 `schema: Partial<PainlessReduxSchema>` - *[optional] [default: respectively to its properties defaults]* the config with next params:
 
