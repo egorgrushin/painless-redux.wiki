@@ -75,7 +75,7 @@ It creates an entity instance that you will use to manage its state. This will b
 
 ### <a name="createWorkspace"></a> createWorkspace
 
-It creates an workspace that will help you to manage non-array data, such a forms, complex states, ui states etc. It returns `Workspace<T>`
+It creates an workspace that will help you to manage non-array data such a forms, complex states, ui states etc. It returns `Workspace<T>`
 
 ```typescript
 const createWorkspace = <T>(
