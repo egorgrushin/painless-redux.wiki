@@ -1,5 +1,3 @@
-## Main Factories
-
 This is the part, where you start to use the library
 
 - [createPainlessRedux](#createPainlessRedux)
