@@ -5,9 +5,6 @@ This is the main class that you will use to manipulate and store entity's instan
 `actionCreators: EntityActionCreators<T>` - this is all redux action creators that entity uses. It will help you in cases when you need to perform actions manually and explicit. In 99.99% cases you won't need it.
 
 * Get methods
-  * [get$](#get_observable)
-  * [getDictionary$](#getDictionary_observable)
-  * [getById$](#getById_observable)
   * [getLoadingState$](#getLoadingState_observable)
   * [getLoadingStateById$](#getLoadingStateById_observable)
   * [getLoadingStateByIds$](#getLoadingStateByIds_observable)
@@ -18,16 +15,9 @@ This is the main class that you will use to manipulate and store entity's instan
 * Dispatch methods
   * [add](#add)
   * [addWithId](#addWithId)
-  * [resolveAdd](#resolveAdd)
   * [addList](#addList)
   * [change](#change)
   * [changeList](#changeList)
-  * [changeListWithId](#changeListWithId)
-  * [changeWithId](#changeWithId)
-  * [resolveChange](#resolveChange)
-  * [resolveChangeList](#resolveChangeList)
-  * [resolveRemove](#resolveRemove)
-  * [restoreRemoved](#restoreRemoved)
   * [remove](#remove)
   * [setLoadingState](#setLoadingState)
   * [clear](#clear)
@@ -52,25 +42,7 @@ This is the main class that you will use to manipulate and store entity's instan
 
 Get methods:
 
-<a name="get_observable"></a>
-
-```typescript
-get$(config: unknown): Observable<T[] | undefined>
-```
-
-<a name="`getDictionary_observable"></a>
-
-```typescript
-getDictionary$(config: unknown): Observable<Dictionary<T>>
-```
-
-<a name="getById_observable"></a>
-
-```typescript
-getById$(id: Id): Observable<T | undefined>
-```
-
-<a name="`getLoadingState_observable"></a>
+<a name="getLoadingState_observable"></a>
 
 ```typescript
 getLoadingState$(): Observable<LoadingState | undefined>
@@ -147,18 +119,6 @@ addWithId(
 ): EntityActions;
 ```
 
-<a name="resolveAdd"></a>
-
-```typescript
-resolveAdd(
-    data: T | undefined,
-    success: boolean,
-    tempId: string,
-    config?: unknown,
-    options?: EntityAddOptions,
-): EntityActions;
-```
-
 <a name="addList"></a>
 
 ```typescript
@@ -187,60 +147,6 @@ change(
 changeList(
     patches: IdPatchRequest<T>[],
     options?: ChangeOptions,
-): EntityActions;
-```
-
-<a name="changeListWithId"></a>
-
-```typescript
-changeListWithId(
-    patches: IdPatchRequest<T>[],
-    changeId: string,
-    options?: ChangeOptions,
-): EntityActions;
-```
-
-<a name="changeWithId"></a>
-
-```typescript
-changeWithId(
-    id: Id,
-    patch: PatchRequest<T>,
-    changeId: string,
-    options?: ChangeOptions,
-): EntityActions;
-```
-
-<a name="resolveChange"></a>
-
-```typescript
-resolveChange(
-    id: Id,
-    changeId: string,
-    success: boolean,
-    remotePatch?: DeepPartial<T>,
-    options?: ChangeOptions,
-): EntityActions;
-```
-
-<a name="resolveChangeList"></a>
-
-```typescript
-resolveChangeList(
-    patches: IdPatch<T>[],
-    changeId: string,
-    success: boolean,
-    options?: ChangeOptions,
-): EntityActions;
-```
-
-<a name="resolveRemove"></a>
-
-```typescript
-resolveRemove(
-    id: Id,
-    success: boolean,
-    options?: EntityRemoveOptions,
 ): EntityActions;
 ```
 
@@ -452,14 +358,6 @@ Mixed methods (Get + Dispatch methods combinations):
 ```
 
 <a name="removeRemote_observable"></a>
-
-```typescript
-    removeRemote$<R>(
-        id: Id,
-        observable: Observable<R>,
-        options?: EntityRemoveOptions,
-    ): Observable<R>;
-```
 
 ```typescript
     removeRemote$<R>(
