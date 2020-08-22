@@ -1,4 +1,4 @@
+### API Reference
 
-### main factories
-| name | arguments | description
-|------------------------------------|-------------------|--------------|
+- [Main Factories](https://github.com/egorgrushin/painless-redux/wiki/Main-Factories)
+
