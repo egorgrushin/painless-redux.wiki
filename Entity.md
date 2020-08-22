@@ -5,16 +5,16 @@ This is the main class that you will use to manipulate and store entity's instan
 `actionCreators: EntityActionCreators<T>` - this is all redux action creators that entity uses. It will help you in cases when you need to perform actions manually and explicit. In 99.99% cases you won't need it.
 
 * Get methods
-  * [get$](#get$)
-  * [getDictionary$](#getDictionary$)
-  * [getById$](#getById$)
-  * [getLoadingState$](#getLoadingState$)
-  * [getLoadingStateById$](#getLoadingStateById$)
-  * [getLoadingStateByIds$](#getLoadingStateByIds$)
-  * [getPage$](#getPage$)
-  * [getPageLoadingState$](#getPageLoadingState$)
-  * [getAll$](#getAll$)
-  * [getPages$](#getPages$)
+  * [get$](#get\$)
+  * [getDictionary$](#getDictionary\$)
+  * [getById$](#getById\$)
+  * [getLoadingState$](#getLoadingState\$)
+  * [getLoadingStateById$](#getLoadingStateById\$)
+  * [getLoadingStateByIds$](#getLoadingStateByIds\$)
+  * [getPage$](#getPage\$)
+  * [getPageLoadingState$](#getPageLoadingState\$)
+  * [getAll$](#getAll\$)
+  * [getPages$](#getPages\$)
 * Dispatch methods
   * [add](#add)
   * [addWithId](#addWithId)
@@ -41,42 +41,42 @@ This is the main class that you will use to manipulate and store entity's instan
   * [affectLoadingStateById](#affectLoadingStateById)
   * [affectLoadingStateByConfigOrId](#affectLoadingStateByConfigOrId)
 * Mixed methods (Get + Dispatch methods combinations)
-  * [loadById$](#loadById$)
-  * [get$](#get$)
-  * [getDictionary$](#getDictionary$)
-  * [getById$](#getById$)
-  * [addRemote$](#addRemote$)
-  * [changeRemote$](#changeRemote$)
-  * [changeListRemote$](#changeListRemote$)
-  * [removeRemote$](#removeRemote$)
+  * [loadById$](#loadById\$)
+  * [get$](#get\$)
+  * [getDictionary$](#getDictionary\$)
+  * [getById$](#getById\$)
+  * [addRemote$](#addRemote\$)
+  * [changeRemote$](#changeRemote\$)
+  * [changeListRemote$](#changeListRemote\$)
+  * [removeRemote$](#removeRemote\$)
 
-Get methods: 
+Get methods:
 
-<a name="get$"></a>
+<a name="get\$"></a>
 
 ```typescript
 get$(config: unknown): Observable<T[] | undefined>
 ```
 
-<a name="`getDictionary$"></a>
+<a name="`getDictionary\$"></a>
 
 ```typescript
 getDictionary$(config: unknown): Observable<Dictionary<T>>
 ```
 
-<a name="getById$"></a>
+<a name="getById\$"></a>
 
 ```typescript
 getById$(id: Id): Observable<T | undefined>
 ```
 
-<a name="`getLoadingState$"></a>
+<a name="`getLoadingState\$"></a>
 
 ```typescript
 getLoadingState$(): Observable<LoadingState | undefined>
 ```
 
-<a name="getLoadingStateById$"></a>
+<a name="getLoadingStateById\$"></a>
 
 ```typescript
 getLoadingStateById$(
@@ -85,7 +85,7 @@ getLoadingStateById$(
 ): Observable<LoadingState | undefined>;
 ```
 
-<a name="getLoadingStateByIds$"></a>
+<a name="getLoadingStateByIds\$"></a>
 
 ```typescript
 getLoadingStateByIds$(
@@ -94,7 +94,7 @@ getLoadingStateByIds$(
 ): Observable<LoadingState | undefined>;
 ```
 
-<a name="getPage$"></a>
+<a name="getPage\$"></a>
 
 ```typescript
 getPage$(
@@ -103,7 +103,7 @@ getPage$(
 ): Observable<Page | undefined>;
 ```
 
-<a name="getPageLoadingState$"></a>
+<a name="getPageLoadingState\$"></a>
 
 ```typescript
 getPageLoadingState$(
@@ -112,13 +112,13 @@ getPageLoadingState$(
 ): Observable<LoadingState | undefined>;
 ```
 
-<a name="getAll$"></a>
+<a name="getAll\$"></a>
 
 ```typescript
 getAll$(): Observable<T[] | undefined>;
 ```
 
-<a name="getPages$"></a>
+<a name="getPages\$"></a>
 
 ```typescript
 getPages$(): Observable<Page[]>;
@@ -377,7 +377,7 @@ Mixed methods (Get + Dispatch methods combinations):
     ): Observable<PaginatedResponse<T>>;
 ```
 
-<a name="loadById$"></a>
+<a name="loadById\$"></a>
 
 ```typescript
     loadById$(
@@ -387,7 +387,7 @@ Mixed methods (Get + Dispatch methods combinations):
     ): Observable<T>;
 ```
 
-<a name="get$"></a>
+<a name="get\$"></a>
 
 ```typescript
     get$(
@@ -398,7 +398,7 @@ Mixed methods (Get + Dispatch methods combinations):
     ): Observable<T[] | undefined>;
 ```
 
-<a name="getDictionary$"></a>
+<a name="getDictionary\$"></a>
 
 ```typescript
     getDictionary$(
@@ -409,7 +409,7 @@ Mixed methods (Get + Dispatch methods combinations):
     ): Observable<Dictionary<T>>;
 ```
 
-<a name="getById$"></a>
+<a name="getById\$"></a>
 
 ```typescript
     getById$(
@@ -419,7 +419,7 @@ Mixed methods (Get + Dispatch methods combinations):
     ): Observable<T | undefined>;
 ```
 
-<a name="addRemote$"></a>
+<a name="addRemote\$"></a>
 
 ```typescript
     addRemote$(
@@ -429,7 +429,8 @@ Mixed methods (Get + Dispatch methods combinations):
         options?: EntityAddOptions,
     ): Observable<T>;
 ```
-<a name="changeRemote$"></a>
+
+<a name="changeRemote\$"></a>
 
 ```typescript
     changeRemote$(
@@ -439,7 +440,8 @@ Mixed methods (Get + Dispatch methods combinations):
         options?: ChangeOptions,
     ): Observable<DeepPartial<T> | undefined>;
 ```
-<a name="changeListRemote$"></a>
+
+<a name="changeListRemote\$"></a>
 
 ```typescript
     changeListRemote$(
@@ -448,7 +450,16 @@ Mixed methods (Get + Dispatch methods combinations):
         options?: ChangeOptions,
     ): Observable<IdPatch<T>[] | undefined>;
 ```
-<a name="removeRemote$"></a>
+
+<a name="removeRemote\$"></a>
+
+```typescript
+    removeRemote$<R>(
+        id: Id,
+        observable: Observable<R>,
+        options?: EntityRemoveOptions,
+    ): Observable<R>;
+```
 
 ```typescript
     removeRemote$<R>(
