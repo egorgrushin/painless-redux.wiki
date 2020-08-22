@@ -57,11 +57,11 @@ It creates an entity instance that you will use to manage its state. This will b
 
 -  `name: string` - **[required]** name of your entity. This name will be used in action names and under this name the entity state will be stored.
 
--  `hashFn: HashFn -` [optional] [default: combination of `object-hash` and `md5-hash` libraries] The hash function that will be used in hashing pages configs to get a key to store the page.
+-  `hashFn: HashFn -` [optional] [default: combination of `object-hash` and `md5-hash` libraries] The hash function that will be used in hashing pages configs to get a key to store the page
 
-  - ```typescript
-    export type HashFn = (ob: any) => string
-    ```
+  ```typescript
+  export type HashFn = (ob: any) => string
+  ```
 
 -  `pageSize: number` - [optional] [default: 300] the size of page. It will be used in paginaton actions
 
@@ -69,9 +69,9 @@ It creates an entity instance that you will use to manage its state. This will b
 
 - `id(data: T): Id` - [optional] [default: no default] the function to know where to get an id of entity when the library tries to store new entity
 
-  - ```typescript
-    export type Id = string | number;
-    ```
+  ```typescript
+  export type Id = string | number;
+  ```
 
 ### <a name="createWorkspace"></a> createWorkspace
 
