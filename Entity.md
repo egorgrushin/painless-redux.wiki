@@ -59,7 +59,7 @@ getLoadingStateById$(
 ): Observable<LoadingState | undefined>;
 ```
 
-It returns observable that will listen to the entity by id loading state. LoadingState by id  is changed for related to the id actions that runs remote action.  `isAsap` flag will set scheduler for this observable to [asapScheduler](https://rxjs.dev/api/index/const/asapScheduler)
+It returns observable that will listen to the entity by id loading state. LoadingState by id  is changed for related to the id actions that runs remote action.  `isAsap` flag will set scheduler for this observable to [asapScheduler](https://rxjs.dev/api/index/const/asapScheduler).
 
 <a name="getLoadingStateByIds_observable"></a>
 
@@ -80,8 +80,6 @@ It will combine loading states by ids into LoadingState follow the next rule:
 
   More explicit algorythm [here](https://github.com/egorgrushin/painless-redux/blob/e6ee47601a6da67574f1611f161e3b107bb684ab/src/entity/selectors.ts#L52)
 
-   `isAsap` flag will set scheduler for this observable to asapScheduler
-
 <a name="getPage_observable"></a>
 
 ```typescript
@@ -91,7 +89,7 @@ getPage$(
 ): Observable<Page | undefined>;
 ```
 
-It returns observable that will listen to Entity page stored under key equal hash of config.  `isAsap` flag will set scheduler for this observable to [asapScheduler](https://rxjs.dev/api/index/const/asapScheduler)
+It returns observable that will listen to Entity page stored under key equal hash of config.  `isAsap` flag will set scheduler for this observable to [asapScheduler](https://rxjs.dev/api/index/const/asapScheduler).
 
 <a name="getPageLoadingState_observable"></a>
 
@@ -102,7 +100,7 @@ getPageLoadingState$(
 ): Observable<LoadingState | undefined>;
 ```
 
-It returns observable that will listen to Entity page loading state stored under key equal hash of config. `isAsap` flag will set scheduler for this observable to [asapScheduler](https://rxjs.dev/api/index/const/asapScheduler)
+It returns observable that will listen to Entity page loading state stored under key equal hash of config. `isAsap` flag will set scheduler for this observable to [asapScheduler](https://rxjs.dev/api/index/const/asapScheduler).
 
 <a name="getAll_observable"></a>
 
@@ -110,11 +108,15 @@ It returns observable that will listen to Entity page loading state stored under
 getAll$(): Observable<T[] | undefined>;
 ```
 
+It returns observable that will listen to all entity's instances.
+
 <a name="getPages_observable"></a>
 
 ```typescript
 getPages$(): Observable<Page[]>;
 ```
+
+It returns observable that will listen to all entity pages stored by any config's hashes.
 
 ### Dispatch methods:
 
