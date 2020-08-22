@@ -17,13 +17,13 @@ It creates a main instance of painless-redux store. It returns `PainlessRedux`
 
 `rxStore: RxStore` - instance of your redux store. It must be reactive. @ngrx/store fits perfectly. Types: [RxStore](https://github.com/egorgrushin/painless-redux/wiki/Types-References#RxStore)
 
-`schema: Partial<PainlessReduxSchema>` - [optional] [default: respectively to its properties defaults] the config with next params:
+`schema: Partial<PainlessReduxSchema>` - *[optional] [default: respectively to its properties defaults]* the config with next params:
 
-- `name: string`  - [optional] [default: '@store'] name of key where library state will be stored
-- `entityDomainName: string` - [optional] [default: 'entities'] name of key where entities `Entity` state will be stored
-- `workspaceDomainName: string` - [optional] [default: 'workspaces'] name of key where `Workspace` state will be stored
-- `selector: reselect.Selector<any, any>` - [optional]  [default: (state) => state] redux selector for library state
-- `useAsapSchedulerInLoadingGuards: boolean` - [optional] [default: true] whether to use rxjs.asapScheduler in loadingStates guards. Do not concentrate on this option first time you use the library.
+- `name: string`  - *[optional] [default: '@store']* name of key where library state will be stored
+- `entityDomainName: string` - *[optional] [default: 'entities']* name of key where entities `Entity` state will be stored
+- `workspaceDomainName: string` - *[optional] [default: 'workspaces']* name of key where `Workspace` state will be stored
+- `selector: reselect.Selector<any, any>` - *[optional]  [default: (state) => state]* redux selector for library state
+- `useAsapSchedulerInLoadingGuards: boolean` - *[optional] [default: true]* whether to use rxjs.asapScheduler in loadingStates guards. Do not concentrate on this option first time you use the library.
 
 
 
@@ -40,15 +40,15 @@ It creates an entity instance that you will use to manage its state. This will b
 
 `pr: PainlessRedux` - the above instance of your painless-redux
 
-`schema: Partial<EntitySchema<T>>` - **[required]** the config with next params:
+`schema: Partial<EntitySchema<T>>` - ***[required]*** the config with next params:
 
--  `name: string` - **[required]** name of your entity. This name will be used in action names and under this name the entity state will be stored.
+-  `name: string` - ***[required]*** name of your entity. This name will be used in action names and under this name the entity state will be stored.
 
--  `hashFn: HashFn -` [optional] [default: combination of `object-hash` and `md5-hash` libraries] The hash function that will be used in hashing pages configs to get a key to store the page. Types: [HashFn](https://github.com/egorgrushin/painless-redux/wiki/Types-References#HashFn)
--  `pageSize: number` - [optional] [default: 300] the size of page. It will be used in paginaton actions
+-  `hashFn: HashFn -` *[optional] [default: combination of [object-hash](https://www.npmjs.com/package/object-hash) and [md5-hash](https://www.npmjs.com/package/md5-hash) libraries]* The hash function that will be used in hashing pages configs to get a key to store the page. Types: [HashFn](https://github.com/egorgrushin/painless-redux/wiki/Types-References#HashFn)
+-  `pageSize: number` - *[optional] [default: 300]* the size of page. It will be used in paginaton actions
 
--  `maxPagesCount: number` - [optional] [default: Infinity] the capacity of pages. For control count of cached pages of entities
-- `id(data: T): Id ` - [optional] [default: no default] the function to know where to get an id of entity when the library tries to store new entity. Types: [Id](https://github.com/egorgrushin/painless-redux/wiki/Types-References#Id)
+-  `maxPagesCount: number` - *[optional] [default: Infinity]* the capacity of pages. For control count of cached pages of entities
+- `id(data: T): Id ` - *[optional] [default: no default]* the function to know where to get an id of entity when the library tries to store new entity. Types: [Id](https://github.com/egorgrushin/painless-redux/wiki/Types-References#Id)
 
 ### <a name="createWorkspace"></a> createWorkspace
 
@@ -63,7 +63,7 @@ const createWorkspace = <T>(
 
 `pr: PainlessRedux` - the above instance of your painless-redux
 
-`schema: Partial<EntitySchema<T>>` - **[required]** the config with next params:
+`schema: Partial<EntitySchema<T>>` - ***[required]*** the config with next params:
 
-- `name: string` - **[required]** name of your workspace. This name will be used in action names and under this name the workspace state will be stored.
-- `initialValue: T` - [optional] [default: undefined] The initial value of your workspace state
+- `name: string` - ***[required]*** name of your workspace. This name will be used in action names and under this name the workspace state will be stored.
+- `initialValue: T` - *[optional] [default: undefined]* The initial value of your workspace state
