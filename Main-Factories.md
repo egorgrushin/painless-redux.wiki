@@ -44,11 +44,11 @@ It creates an entity instance that you will use to manage its state. This will b
 
 -  `name: string` - ***[required]*** name of your entity. This name will be used in action names and under this name the entity state will be stored.
 
--  `hashFn: HashFn -` *[optional] [default: combination of [object-hash](https://www.npmjs.com/package/object-hash) and [md5-hash](https://www.npmjs.com/package/md5-hash) libraries]* The hash function that will be used in hashing pages configs to get a key to store the page. Types: [HashFn](https://github.com/egorgrushin/painless-redux/wiki/Types-References#HashFn)
+-  `hashFn: HashFn -` *[optional] [default: combination of [object-hash](https://www.npmjs.com/package/object-hash) and [md5-hash](https://www.npmjs.com/package/md5-hash) libraries]* The hash function that will be used in hashing pages configs to get a key to store the page. Types: [HashFn](https://github.com/egorgrushin/painless-redux/blob/e6ee47601a6da67574f1611f161e3b107bb684ab/src/system-types.ts#L38)
 -  `pageSize: number` - *[optional] [default: 300]* the size of page. It will be used in paginaton actions
 
 -  `maxPagesCount: number` - *[optional] [default: Infinity]* the capacity of pages. For control count of cached pages of entities
-- `id(data: T): Id ` - *[optional] [default: no default]* the function to know where to get an id of entity when the library tries to store new entity. Types: [Id](https://github.com/egorgrushin/painless-redux/wiki/Types-References#Id)
+- `id(data: T): Id ` - *[optional] [default: no default]* the function to know where to get an id of entity when the library tries to store new entity. Types: [Id](https://github.com/egorgrushin/painless-redux/blob/e6ee47601a6da67574f1611f161e3b107bb684ab/src/system-types.ts#L5)
 
 ### <a name="createWorkspace"></a> createWorkspace
 
