@@ -18,6 +18,7 @@ This is the main class that you will use to manipulate and store entity's instan
   * [addList](#addList)
   * [change](#change)
   * [changeList](#changeList)
+  * [restoreRemoved](#restoreRemoved)
   * [remove](#remove)
   * [setLoadingState](#setLoadingState)
   * [clear](#clear)
@@ -130,6 +131,18 @@ add(
 ): EntityActions;
 ```
 
+This method will dispatch an action that will store `data` object as entity instance. If `config` passed, it will assotiate this instance with config's hash page. It also accepts `options`:
+
+`data: T` - ***[required]*** this item preprocessed by `Entity.schema.id` function if it exists will be stored under `config`'s hash.
+
+`config: unknown` - *[optional] [default: undefined]* this config (even if it equals undefined) will be hashed by `Entity.schema.hashFn` and this hash will be used as page key where will be stored `data`. 
+
+`options: EntityAddOptions` - *[optional]*:
+
+* `pasteIndex: number` - *[optional] [default: undefined]* the index where new instance will be stored. By default it will be stored at last 
+
+* `merge: boolean` - *[optional] [default: true]* whether to merge entity isntance if there is instance with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/e6ee47601a6da67574f1611f161e3b107bb684ab/src/utils.ts#L41) util.
+
 <a name="addWithId"></a>
 
 ```typescript
@@ -140,6 +153,8 @@ addWithId(
     options?: EntityAddOptions,
 ): EntityActions;
 ```
+
+The same as `add` but you can use tempId for create an entity instance (or update existing) via apply patch (read more in optimistic change section).
 
 <a name="addList"></a>
 
@@ -153,6 +168,22 @@ addList(
 ): EntityActions;
 ```
 
+This method the same as `add` but it works with an array of entity's instances. 
+
+`data: T[]` - ***[required]*** this items preprocessed by `Entity.schema.id` function if it exists will be stored under `config`'s hash.
+
+`config: unknown` - *[optional] [default: undefined]* this config (even if it equals undefined) will be hashed by `Entity.schema.hashFn` and this hash will be used as page key where will be stored `data`. 
+
+`isReplace: boolean` - *[optional] [default: false]* whether to replace instances previouslyloaded and stored under `config`'s hash.
+
+`hasMore: boolean` - *[optional] [default: false]* whether to set hasMore flag and do not load entities using [get$](#get_observable) with the same `config`.
+
+`options: EntityAddListOptions` - *[optional]*:
+
+* `pasteIndex: number` - *[optional] [default: undefined]* the index from where new instance will be stored. By default it will be stored from the last
+
+* `merge: boolean` - *[optional] [default: true]* whether to merge entity isntances if there is instances with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/e6ee47601a6da67574f1611f161e3b107bb684ab/src/utils.ts#L41) util.
+
 <a name="change"></a>
 
 ```typescript
@@ -163,6 +194,15 @@ change(
 ): EntityActions;
 ```
 
+This method will dispatch an action that will change entity's instance by `id` using `patch`.
+
+`patch: PatchRequest<T>` - ***[required]*** the patch to apply. It can be either deep partial object of `T`, or a function that will accept previous value from store and return a deep partial object of `T.`
+
+`options: ChangeOptions` - *[optional]*:
+
+* `merge: boolean` - *[optional] [default: true]* whether to merge patch with exist entity or to replace it with patch
+* `ifNotExist: boolean` -  *[optional] [default: false]* to create an entity if no entity with given `id` exists
+
 <a name="changeList"></a>
 
 ```typescript
@@ -172,13 +212,24 @@ changeList(
 ): EntityActions;
 ```
 
-<a name="restoreRemoved"></a>
+This method the same as `change` but it works with an array of patches.
+
+`patches: IdPatchRequest<T>[]` - ***[required]*** this is array of object with id and patch from `change` method description.
+
+`options: ChangeOptions` - *[optional]*:
+
+* `merge: boolean` - *[optional] [default: true]* whether to merge patch with exist entity or to replace it with patch
+* `ifNotExist: boolean` -  *[optional] [default: false]* to create an entity if no entity with given `id` exists
+
+ <a name="restoreRemoved"></a>
 
 ```typescript
 restoreRemoved(
     id: Id,
 ): EntityActions;
 ```
+
+This method will dispatch an action that will be restore entity's instance with given `id` that was marked as `removed` using either [changeRemote$](#changeRemote_observable) or [changeListRemote$](#changeListRemote_observable) or [remove](#remove) methods with `options.safe = true`.
 
 <a name="remove"></a>
 
@@ -188,6 +239,12 @@ remove(
     options?: EntityRemoveOptions,
 ): EntityActions;
 ```
+
+This method will dispatch an action that will be remove entity's instance with given `id`.
+
+`options: EntityRemoveOptions` - *[optional]*
+
+- `safe: boolean` - *[optional] [default: false]* whether to permamenty remove entity's instance. If `true` is passed, it will just mark entity's instance as `removed` and it won't be visible by select observables (listened above) until it will be restored by [restoreRemoved](#restoreRemoved).
 
 <a name="setLoadingState"></a>
 
@@ -199,17 +256,31 @@ setLoadingState(
 ): EntityActions;
 ```
 
+This will dispatch an action and store new loading `state`.
+
+`state: LoadingState` - ***[required]*** loading state to store
+
+`config: unknown` - *[optional]* config that will be hashed and used to set loading state for related page
+
+`options: EntitySetLoadingStateOptions` - *[optional]* - no options is now available
+
 <a name="clear"></a>
 
 ```typescript
 clear(config: unknown): EntityActions;
 ```
 
+This will dispatch an action that will be clear page's instances
+
+`config: unknown` - ***[required]*** the config that will be hashed and used to clear the related page.
+
 <a name="clearAll"></a>
 
 ```typescript
 clearAll(): EntityActions;
 ```
+
+This will dispatch an action that will be clear all pages with theirs instances.
 
 <a name="setLoadingStateById"></a>
 
@@ -221,6 +292,14 @@ setLoadingStateById(
 ): EntityActions;
 ```
 
+This will dispatch an action and store new loading `state` for the `id`.
+
+`id: Id` - ***[required]*** the id to `state` associated with.
+
+`state: LoadingState` - ***[required]*** loading state to store
+
+`options: EntitySetLoadingStateOptions` - *[optional]* - no options is now available
+
 <a name="setLoadingStateByIds"></a>
 
 ```typescript
@@ -230,6 +309,14 @@ setLoadingStateByIds(
     options?: EntitySetLoadingStateOptions,
 ): EntityActions;
 ```
+
+This will dispatch an action and store the same loading `state` for each id in `ids`.
+
+`ids: Id[]` - ***[required]*** the ids to `state` associated with.
+
+`state: LoadingState` - ***[required]*** loading state to store
+
+`options: EntitySetLoadingStateOptions` - *[optional]* - no options is now available
 
 <a name="setLoadingStateForKey"></a>
 
@@ -242,6 +329,16 @@ setLoadingStateForKey(
 ): EntityActions;
 ```
 
+This will dispatch an action and store new loading `state` for the `id` for the `key`.
+
+`id: Id` - ***[required]*** the id to `state` associated with.
+
+`key: string` - ***[required]*** the key to `state` associated with.
+
+`state: LoadingState` - ***[required]*** loading state to store
+
+`options: EntitySetLoadingStateOptions` - *[optional]* - no options is now available
+
 <a name="setLoadingStateBus"></a>
 
 ```typescript
@@ -253,6 +350,8 @@ setLoadingStateBus(
 ): EntityActions;
 ```
 
+This will call either [setLoadingStateById](#setLoadingStateById) or [setLoadingStateByIds](#setLoadingStateByIds) or [setLoadingStateForKey](#setLoadingStateForKey) based on arguments
+
 <a name="batch"></a>
 
 ```typescript
@@ -260,6 +359,8 @@ batch(
     actions: EntityActions[],
 ): EntityActions;
 ```
+
+This method allows you to dispatch several actions manually and explicit. 
 
 <a name="affectLoadingState"></a>
 
@@ -271,6 +372,8 @@ affectLoadingState(
 ): AffectLoadingStateFactory;
 ```
 
+It returns `AffectLoadingStateFactory` for page loading state based on `config` and `key`. More detailed here.
+
 <a name="affectLoadingStateById"></a>
 
 ```typescript
@@ -280,6 +383,8 @@ affectLoadingStateById(
     rethrow?: boolean,
 ): AffectLoadingStateFactory;
 ```
+
+It returns `AffectLoadingStateFactory` for entity's instance loading state based on `id` and `key`. More detailed here.
 
 <a name="affectLoadingStateByConfigOrId"></a>
 
@@ -291,6 +396,8 @@ affectLoadingStateByConfigOrId(
     rethrow?: boolean,
 ): AffectLoadingStateFactory;
 ```
+
+It returns  `AffectLoadingStateFactory` and uses  [setLoadingStateBus](#setLoadingStateBus) under hood to determine loading state setter.
 
 ### Mixed methods (Get + Dispatch methods combinations):
 
