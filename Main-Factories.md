@@ -13,7 +13,7 @@ const createPainlessRedux = (
 ): PainlessRedux
 ```
 
-It creates a main instance of painless-redux store. It returns `PainlessRedux`
+It creates a main instance of painless-redux store. It returns `PainlessRedux`. API reference for PainlessRedux is [here](https://github.com/egorgrushin/painless-redux/wiki/Painless-Redux)
 
 `rxStore: RxStore` - instance of your redux store. It must be reactive. @ngrx/store fits perfectly. Types: [RxStore](https://github.com/egorgrushin/painless-redux/blob/e6ee47601a6da67574f1611f161e3b107bb684ab/src/system-types.ts#L13)
 
@@ -36,7 +36,7 @@ const createEntity = <T>(
 ): Entity<T>
 ```
 
-It creates an entity instance that you will use to manage its state. This will be instance for each of your project entities you want to manage and store in redux. It returns `Entity<T>`
+It creates an entity instance that you will use to manage its state. This will be instance for each of your project entities you want to manage and store in redux. It returns `Entity<T>`. API reference for Workspace is [here](https://github.com/egorgrushin/painless-redux/wiki/Entity)
 
 `pr: PainlessRedux` - the above instance of your painless-redux
 
@@ -52,7 +52,7 @@ It creates an entity instance that you will use to manage its state. This will b
 
 ### <a name="createWorkspace"></a> createWorkspace
 
-It creates an workspace that will help you to manage non-array data such a forms, complex states, ui states etc. It returns `Workspace<T>`
+It creates an workspace that will help you to manage non-array data such a forms, complex states, ui states etc. It returns `Workspace<T>`. API reference for Workspace is [here](https://github.com/egorgrushin/painless-redux/wiki/Workspace)
 
 ```typescript
 const createWorkspace = <T>(

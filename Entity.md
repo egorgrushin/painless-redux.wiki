@@ -203,7 +203,7 @@ This method will dispatch an action that will change entity's instance by `id` u
 
 `options: ChangeOptions` - *[optional]*:
 
-* `merge: boolean` - *[optional] [default: true]* whether to merge patch with exist entity or to replace it with patch.  whether to merge entity isntances if there is instances with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/2a06bb1d951db1912f3fb5846eb4ce5588cac8e6/src/utils.ts#L41) util.
+* `merge: boolean` - *[optional] [default: true]* whether to merge patch with exist entity or to replace it with patch. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/2a06bb1d951db1912f3fb5846eb4ce5588cac8e6/src/utils.ts#L41) util.
 * `ifNotExist: boolean` -  *[optional] [default: false]* to create an entity if no entity with given `id` exists
 
 <a name="changeList"></a>
