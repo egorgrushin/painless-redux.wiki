@@ -80,7 +80,7 @@ It will combine loading states by ids into LoadingState follow the next rule:
 
 * if any LoadingState.error -> result LoadingState.error will be the first error
 
-  More explicit algorythm [here](https://github.com/egorgrushin/painless-redux/blob/e6ee47601a6da67574f1611f161e3b107bb684ab/src/entity/selectors.ts#L52)
+  More explicit algorithm [here](https://github.com/egorgrushin/painless-redux/blob/e6ee47601a6da67574f1611f161e3b107bb684ab/src/entity/selectors.ts#L52)
 
 <a name="getPage_observable"></a>
 
@@ -181,7 +181,7 @@ This method the same as `add` but it works with an array of entity's instances.
 
 `options: EntityAddListOptions` - *[optional]*:
 
-* `pasteIndex: number` - *[optional] [default: undefined]* the index from where new instance will be stored. By default it will be stored from the last
+* `pasteIndex: number` - *[optional] [default: undefined]* an index from where new instance will be stored. By default it will be stored from the last
 
 * `merge: boolean` - *[optional] [default: true]* whether to merge entity isntances if there is instances with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/2a06bb1d951db1912f3fb5846eb4ce5588cac8e6/src/utils.ts#L41) util.
 
@@ -197,7 +197,9 @@ change(
 
 This method will dispatch an action that will change entity's instance by `id` using `patch`.
 
-`patch: PatchRequest<T>` - ***[required]*** the patch to apply. It can be either deep partial object of `T`, or a function that will accept previous value from store and return a deep partial object of `T.`
+`id: Id` - ***[required]*** an id of changing entity's instance.
+
+`patch: PatchRequest<T>` - ***[required]*** a patch to apply. It can be either deep partial object of `T`, or a function that will accept previous value from store and return a deep partial object of `T.`
 
 `options: ChangeOptions` - *[optional]*:
 
@@ -440,6 +442,16 @@ This method will subscribe to `dataSource` and store the result using [addList](
     ): Observable<T>;
 ```
 
+This method will subscribe to `dataSource` and store the result using [add](#add) method. It will also affect loading state using [setLoadingStateBus](#setLoadingStateBus). This method returns **cold** observable.
+
+`id: Id` - ***[required]*** an id of entity instance to store by
+
+`dataSource: Observable<T>` - ***[required]*** the main source of data.
+
+`options?: EntityLoadOptions` - *[optional]*
+
+* `rethrow: boolean` - *[optional] [default: false]* whether to rethrow `dataSource` `Observable` error. **Caution** if `true` is passed it will be tear down `Subscription` in case of error
+
 <a name="get_observable"></a>
 
 ```typescript
@@ -450,6 +462,38 @@ This method will subscribe to `dataSource` and store the result using [addList](
         paginatorSubj?: BehaviorSubject<boolean>,
     ): Observable<T[] | undefined>;
 ```
+
+This method is the most complex method of the library. It follows next steps:
+1. It reserves place in store and places with key equals `config`'s hash using Entity.schema.hashFn
+2. It creates selector for reserved place in store
+3. It immediately return an `Observable` that listen to reserved place using selector. It means you will get:
+   1. undefined in case of new `config`'s hash
+   2. previously stored array of entities associated with given `config`
+   3. updated array of entities, which will be resolving from next steps (TL;DR: entities will be resolved from `dataSource`)
+4. It sets loadingState (will be described later) to `{ isLoading: true, error: null }`
+5. It subscribes to given `dataSource`
+6. When given `dataSource` emits value, `Entity` will store this result at reserved place.
+7. It sets loadingState to `{ isLoading: false, error: null }`
+8. In case of error from given `dataSource` `Entity` will set loadingState to `{ isLoading: false, error: <error from dataSource.error> }`
+9. It will emit updated array
+10. From this point, returned `Observable` will emit actual entity array if it is changed from other places even if some entity is changed by its id using [change](#change)
+
+The algorithm you can always see in Redux DevTools panel. Also the method is the most used method.
+
+`config: unknown` - ***[required]*** the config that will be hashed and used as key for getting related page and check its `hasMore` param to decide wheter to run `dataSource`. It also set loading state for this page. It also store result to this page.
+
+`dataSource: Observable<ResponseArray<T>> | Response$Factory<T>` - ***[required]*** the main source of data. It can be either `Observable` with entity's instances or a factory to be used with `paginatorSubj`
+
+`options?: EntityGetListOptions` - *[optional]*
+
+- `pasteIndex: number` - *[optional] [default: undefined]* the index where new instances will be stored. By default it will be stored at last 
+
+* `merge: boolean` - *[optional] [default: true]* whether to merge entity isntance if there is instance with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/e6ee47601a6da67574f1611f161e3b107bb684ab/src/utils.ts#L41) util.
+* `single: boolean` - *[optional] [default: false]* if passed `true` it will never subscribe to `dataSource` if under `config`'s hash page there are entity instances already
+* `rethrow: boolean` - *[optional] [default: false]* whether to rethrow `dataSource` `Observable` error. **Caution** if `true` is passed it will be tear down `Subscription` in case of error
+* `pageSize: number` - *[optional] [default: Entity.schema.pageSize]* the page size that will be used in `dataSource` if it is factory
+
+`paginatorSubj: BehaviorSubject<boolean>` - *[optional] [default: `new BehaviorSubject(false)`]* pagination subject that allows you to either request next page, or refresh (clear all and request first page).
 
 <a name="getDictionary_observable"></a>
 
@@ -462,15 +506,19 @@ This method will subscribe to `dataSource` and store the result using [addList](
     ): Observable<Dictionary<T>>;
 ```
 
+This method is the same as [get$](#get_observable) but it returns a dictionary of page instances (9 point in [get$](#get_observable) algorithm).
+
 <a name="getById_observable"></a>
 
 ```typescript
     getById$(
         id: Id,
-        dataSource?: Observable<T>,
+        dataSource$?: Observable<T>,
         options?: EntityGetOptions,
     ): Observable<T | undefined>;
 ```
+
+This method is the same as [get$](#get_observable) but it works with only one entity instance by `id`
 
 <a name="addRemote_observable"></a>
 
@@ -483,6 +531,24 @@ This method will subscribe to `dataSource` and store the result using [addList](
     ): Observable<T>;
 ```
 
+This method will subscribe to `dataSource$` and store the result using [add](#add) method. It will also affect loading state using [setLoadingStateBus](#setLoadingStateBus). This method returns **cold** observable.
+
+`entity: T` - ***[required]*** an instance to store if `options.optimistic` equals `true`. In basic cases you have to pass `undefined` and the instance will be recieved from `dataSource$`
+
+`config: unknown` - *[optional] [default: undefined]* this config (even if it equals undefined) will be hashed by `Entity.schema.hashFn` and this hash will be used as page key where will be stored entity's instance.
+
+`dataSource$: Observable<T>` - ***[required]*** the main source of entity's instance.
+
+`options?: EntityAddOptions` - *[optional]*
+
+- `pasteIndex: number` - *[optional] [default: undefined]* the index where new instances will be stored. By default it will be stored at last 
+
+* `merge: boolean` - *[optional] [default: true]* whether to merge entity isntance if there is instance with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/e6ee47601a6da67574f1611f161e3b107bb684ab/src/utils.ts#L41) util.
+* `single: boolean` - *[optional] [default: false]* if passed `true` it will never subscribe to `dataSource` if under `config`'s hash page there are entity instances already
+
+* `rethrow: boolean` - *[optional] [default: false]* whether to rethrow `dataSource` `Observable` error. **Caution** if `true` is passed it will be tear down `Subscription` in case of error
+* `optimistic: boolean` - *[optional] [default: false]* whether to use optimistic strategy. More detailed [here](https://github.com/egorgrushin/painless-redux/wiki/Optimistic)
+
 <a name="changeRemote_observable"></a>
 
 ```typescript
@@ -493,6 +559,20 @@ This method will subscribe to `dataSource` and store the result using [addList](
         options?: ChangeOptions,
     ): Observable<DeepPartial<T> | undefined>;
 ```
+
+This method will subscribe to `dataSource$` and store the result using [change](#change) method. It will also affect loading state using [setLoadingStateBus](#setLoadingStateBus). This method returns **cold** observable.
+
+`patch: PatchRequest<T>` - ***[required]*** the patch to apply. It can be either deep partial object of `T`, or a function that will accept previous value from store and return a deep partial object of `T.` 
+
+This patch will be used if `options.optimistic` equals `true`. In basic cases you have to pass `undefined` and the patch will be recieved from `dataSource$`
+
+`dataSource$: Observable<T>` - ***[required]*** the source of patch.
+
+`options: ChangeOptions` - *[optional]*:
+
+* `merge: boolean` - *[optional] [default: true]* whether to merge patch with exist entity or to replace it with patch.  whether to merge entity isntances if there is instances with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/2a06bb1d951db1912f3fb5846eb4ce5588cac8e6/src/utils.ts#L41) util.
+* `ifNotExist: boolean` -  *[optional] [default: false]* to create an entity if no entity with given `id` exists
+* `optimistic: boolean` - *[optional] [default: false]* whether to use optimistic strategy. More detailed [here](https://github.com/egorgrushin/painless-redux/wiki/Optimistic)
 
 <a name="changeListRemote_observable"></a>
 
