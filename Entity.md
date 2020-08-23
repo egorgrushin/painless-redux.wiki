@@ -142,7 +142,7 @@ This method will dispatch an action that will store `data` object as entity inst
 
 * `pasteIndex: number` - *[optional] [default: undefined]* the index where new instance will be stored. By default it will be stored at last 
 
-* `merge: boolean` - *[optional] [default: true]* whether to merge entity isntance if there is instance with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/e6ee47601a6da67574f1611f161e3b107bb684ab/src/utils.ts#L41) util.
+* `merge: boolean` - *[optional] [default: true]* whether to merge entity isntance if there is instance with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/2a06bb1d951db1912f3fb5846eb4ce5588cac8e6/src/utils.ts#L41) util.
 
 <a name="addWithId"></a>
 
@@ -183,7 +183,7 @@ This method the same as `add` but it works with an array of entity's instances.
 
 * `pasteIndex: number` - *[optional] [default: undefined]* the index from where new instance will be stored. By default it will be stored from the last
 
-* `merge: boolean` - *[optional] [default: true]* whether to merge entity isntances if there is instances with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/e6ee47601a6da67574f1611f161e3b107bb684ab/src/utils.ts#L41) util.
+* `merge: boolean` - *[optional] [default: true]* whether to merge entity isntances if there is instances with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/2a06bb1d951db1912f3fb5846eb4ce5588cac8e6/src/utils.ts#L41) util.
 
 <a name="change"></a>
 
@@ -201,7 +201,7 @@ This method will dispatch an action that will change entity's instance by `id` u
 
 `options: ChangeOptions` - *[optional]*:
 
-* `merge: boolean` - *[optional] [default: true]* whether to merge patch with exist entity or to replace it with patch
+* `merge: boolean` - *[optional] [default: true]* whether to merge patch with exist entity or to replace it with patch.  whether to merge entity isntances if there is instances with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/2a06bb1d951db1912f3fb5846eb4ce5588cac8e6/src/utils.ts#L41) util.
 * `ifNotExist: boolean` -  *[optional] [default: false]* to create an entity if no entity with given `id` exists
 
 <a name="changeList"></a>
@@ -219,7 +219,7 @@ This method the same as `change` but it works with an array of patches.
 
 `options: ChangeOptions` - *[optional]*:
 
-* `merge: boolean` - *[optional] [default: true]* whether to merge patch with exist entity or to replace it with patch
+* `merge: boolean` - *[optional] [default: true]* whether to merge patch with exist entity or to replace it with the patch. Merge is performed by [merge](https://github.com/egorgrushin/painless-redux/blob/2a06bb1d951db1912f3fb5846eb4ce5588cac8e6/src/utils.ts#L41) util.
 * `ifNotExist: boolean` -  *[optional] [default: false]* to create an entity if no entity with given `id` exists
 
  <a name="restoreRemoved"></a>
