@@ -103,6 +103,8 @@ This patch will be used if `options.optimistic` equals `true`. In basic cases yo
 
 `dataSource$: Observable<T>` - ***[required]*** the source of patch.
 
+`label: string` - ***[required]*** the label to assotiate the action in Redux Dev Tools.
+
 `options: ChangeOptions` - *[optional]*:
 
 * `merge: boolean` - *[optional] [default: true]* whether to merge patch with exist entity or to replace it with patch.  whether to merge entity isntances if there is instances with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/2a06bb1d951db1912f3fb5846eb4ce5588cac8e6/src/utils.ts#L41) util.
