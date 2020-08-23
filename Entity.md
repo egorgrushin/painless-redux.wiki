@@ -428,7 +428,7 @@ This method will subscribe to `dataSource` and store the result using [addList](
 * `rethrow: boolean` - *[optional] [default: false]* whether to rethrow `dataSource` `Observable` error. **Caution** if `true` is passed it will be tear down `Subscription` in case of error
 * `pageSize: number` - *[optional] [default: Entity.schema.pageSize]* the page size that will be used in `dataSource` if it is factory
 
-`paginatorSubj: BehaviorSubject<boolean>` - *[optional] [default: new BehaviorSubject(true)]* pagination subject that allows you to either request next page, or refresh (clear all and request first page).
+`paginatorSubj: BehaviorSubject<boolean>` - *[optional] [default: `new BehaviorSubject(false)`]* pagination subject that allows you to either request next page, or refresh (clear all and request first page).
 
 <a name="loadById_observable"></a>
 
