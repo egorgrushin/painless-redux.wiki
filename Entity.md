@@ -560,7 +560,7 @@ This method will subscribe to `dataSource$` and store the result using [add](#ad
     ): Observable<DeepPartial<T> | undefined>;
 ```
 
-This method will subscribe to `dataSource$` and store the result using [change](#change) method. It will also affect loading state using [setLoadingStateBus](#setLoadingStateBus). This method returns **cold** observable.
+This method will subscribe to `dataSource$` and apply patch using [change](#change) method. It will also affect loading state using [setLoadingStateBus](#setLoadingStateBus). This method returns **cold** observable.
 
 `patch: PatchRequest<T>` - ***[required]*** the patch to apply. It can be either deep partial object of `T`, or a function that will accept previous value from store and return a deep partial object of `T.` 
 
@@ -584,12 +584,36 @@ This patch will be used if `options.optimistic` equals `true`. In basic cases yo
     ): Observable<IdPatch<T>[] | undefined>;
 ```
 
+This method will subscribe to `dataSource$` and apply patches using [changeList](#changeList) method. It will also affect loading state using [setLoadingStateBus](#setLoadingStateBus). This method returns **cold** observable.
+
+`patches: IdPatchRequest<T>[]` - ***[required]*** this is array of object with id and patch from `change` method description.
+
+This patch will be used if `options.optimistic` equals `true`. In basic cases you have to pass `undefined` and the patch will be recieved from `dataSource$`
+
+`dataSource$: Observable<T>` - ***[required]*** the source of patch.
+
+`options: ChangeOptions` - *[optional]*:
+
+* `merge: boolean` - *[optional] [default: true]* whether to merge patch with exist entity or to replace it with patch.  whether to merge entity isntances if there is instances with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/2a06bb1d951db1912f3fb5846eb4ce5588cac8e6/src/utils.ts#L41) util.
+* `ifNotExist: boolean` -  *[optional] [default: false]* to create an entity if no entity with given `id` exists
+* `optimistic: boolean` - *[optional] [default: false]* whether to use optimistic strategy. More detailed [here](https://github.com/egorgrushin/painless-redux/wiki/Optimistic)
+
 <a name="removeRemote_observable"></a>
 
 ```typescript
     removeRemote$<R>(
         id: Id,
-        observable: Observable<R>,
+        observable$: Observable<R>,
         options?: EntityRemoveOptions,
     ): Observable<R>;
 ```
+
+This method will subscribe to `observable$` and remove entity's instance using [remove](#remove) method. It will also affect loading state using [setLoadingStateBus](#setLoadingStateBus). This method returns **cold** observable.
+
+`observable$: Observable<R>` - ***[required]*** observable to subscribe and remove on next
+
+`options: EntityRemoveOptions` - *[optional]*
+
+- `safe: boolean` - *[optional] [default: false]* whether to permamenty remove entity's instance. If `true` is passed, it will just mark entity's instance as `removed` and it won't be visible by select observables (listened above) until it will be restored by [restoreRemoved](#restoreRemoved).
+- `optimistic: boolean` - *[optional] [default: false]* whether to use optimistic strategy. More detailed [here](https://github.com/egorgrushin/painless-redux/wiki/Optimistic)
+
