@@ -32,6 +32,7 @@ This is the main class that you will use to manipulate and store entity's instan
   * [affectLoadingStateById](#affectLoadingStateById)
   * [affectLoadingStateByConfigOrId](#affectLoadingStateByConfigOrId)
 * Mixed methods (Get + Dispatch methods combinations)
+  * [loadList$](#loadList_observable)
   * [loadById$](#loadById_observable)
   * [get$](#get_observable)
   * [getDictionary$](#getDictionary_observable)
@@ -401,7 +402,7 @@ It returns  `AffectLoadingStateFactory` and uses  [setLoadingStateBus](#setLoadi
 
 ### Mixed methods (Get + Dispatch methods combinations):
 
-<a name="config"></a>
+<a name="loadList_observable"></a>
 
 ```typescript
  loadList$(
@@ -411,6 +412,23 @@ It returns  `AffectLoadingStateFactory` and uses  [setLoadingStateBus](#setLoadi
         paginatorSubj?: BehaviorSubject<boolean>,
     ): Observable<PaginatedResponse<T>>;
 ```
+
+This method will subscribe to `dataSource` and store the result using [addList](#addList) method. It will also affect loading state using [setLoadingStateBus](#setLoadingStateBus). This method returns **cold** observable.
+
+`config: unknown` - ***[required]*** the config that will be hashed and used as key for getting related page and check its `hasMore` param to decide wheter to run `dataSource`. It also set loading state for this page. It also store result to this page.
+
+`dataSource: Observable<ResponseArray<T>> | Response$Factory<T>` - ***[required]*** the main source of data. It can be either Observable with entity's instances or a factory to be used with `paginatorSubj`
+
+`options?: EntityLoadListOptions` - *[optional]*
+
+- `pasteIndex: number` - *[optional] [default: undefined]* the index where new instances will be stored. By default it will be stored at last 
+
+* `merge: boolean` - *[optional] [default: true]* whether to merge entity isntance if there is instance with the same id. Merge is perfromed by [merge](https://github.com/egorgrushin/painless-redux/blob/e6ee47601a6da67574f1611f161e3b107bb684ab/src/utils.ts#L41) util.
+* `single: boolean` - *[optional] [default: false]* if passed `true` it will never subscribe to `dataSource` if under `config`'s hash page there are entity instances already
+* `rethrow: boolean` - *[optional] [default: false]* whether to rethrow `dataSource` `Observable` error. **Caution** if `true` is passed it will be tear down `Subscription` in case of error
+* `pageSize: number` - *[optional] [default: Entity.schema.pageSize]* the page size that will be used in `dataSource` if it is factory
+
+`paginatorSubj: BehaviorSubject<boolean>` - *[optional] [default: new BehaviorSubject(true)]* pagination subject that allows you to either request next page, or refresh (clear all and request first page).
 
 <a name="loadById_observable"></a>
 
