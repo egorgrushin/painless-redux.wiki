@@ -18,8 +18,10 @@ This is the main class that you will use to manipulate and store entity's instan
   * [addList](#addList)
   * [change](#change)
   * [changeList](#changeList)
-  * [restoreRemoved](#restoreRemoved)
   * [remove](#remove)
+  * [restoreRemoved](#restoreRemoved)
+  * [removeList](#removeList)
+  * [restoreRemovedList](#restoreRemovedList)
   * [setLoadingState](#setLoadingState)
   * [clear](#clear)
   * [clearAll](#clearAll)
@@ -41,6 +43,7 @@ This is the main class that you will use to manipulate and store entity's instan
   * [changeRemote$](#changeRemote_observable)
   * [changeListRemote$](#changeListRemote_observable)
   * [removeRemote$](#removeRemote_observable)
+  * [removeListRemote$](#removeListRemote_observable)
 
 ### Get methods:
 
@@ -224,16 +227,6 @@ This method the same as `change` but it works with an array of patches.
 * `merge: boolean` - *[optional] [default: true]* whether to merge patch with exist entity or to replace it with the patch. Merge is performed by [merge](https://github.com/egorgrushin/painless-redux/blob/2a06bb1d951db1912f3fb5846eb4ce5588cac8e6/src/utils.ts#L41) util.
 * `ifNotExist: boolean` -  *[optional] [default: false]* to create an entity if no entity with given `id` exists
 
- <a name="restoreRemoved"></a>
-
-```typescript
-restoreRemoved(
-    id: Id,
-): EntityActions;
-```
-
-This method will dispatch an action that will be restore entity's instance with given `id` that was marked as `removed` using either [changeRemote$](#changeRemote_observable) or [changeListRemote$](#changeListRemote_observable) or [remove](#remove) methods with `options.safe = true`.
-
 <a name="remove"></a>
 
 ```typescript
@@ -248,6 +241,41 @@ This method will dispatch an action that will be remove entity's instance with g
 `options: EntityRemoveOptions` - *[optional]*
 
 - `safe: boolean` - *[optional] [default: false]* whether to permamenty remove entity's instance. If `true` is passed, it will just mark entity's instance as `removed` and it won't be visible by select observables (listened above) until it will be restored by [restoreRemoved](#restoreRemoved).
+
+ <a name="restoreRemoved"></a>
+
+```typescript
+restoreRemoved(
+    id: Id,
+): EntityActions;
+```
+
+This method will dispatch an action that will be restore entity's instance with given `id` that was marked as `removed` using either [removeRemote$](#removeRemote_observable) or [removeListRemote$](#removeListRemote_observable) or [remove](#remove) or [removeList](#removeList) methods with `options.safe = true`.
+
+<a name="removeList"></a>
+
+```typescript
+removeList(
+    ids: Id[],
+    options?: EntityRemoveListOptions,
+): EntityActions;
+```
+
+This method will dispatch an action that will be remove entities' instances with given `ids`.
+
+`options: EntityRemoveListOptions` - *[optional]*
+
+- `safe: boolean` - *[optional] [default: false]* whether to permamenty remove entity's instance. If `true` is passed, it will just mark entity's instance as `removed` and it won't be visible by select observables (listened above) until it will be restored by [restoreRemovedList](#restoreRemovedList).
+
+ <a name="restoreRemovedList"></a>
+
+```typescript
+restoreRemovedList(
+    ids: Id[],
+): EntityActions;
+```
+
+This method will dispatch an action that will be restore entities' instances with given `ids` that was marked as `removed`using either [removeRemote$](#removeRemote_observable) or [removeListRemote$](#removeListRemote_observable) or [remove](#remove) or [removeList](#removeList) methods with `options.safe = true`.
 
 <a name="setLoadingState"></a>
 
@@ -617,3 +645,21 @@ This method will subscribe to `observable$` and remove entity's instance using [
 - `safe: boolean` - *[optional] [default: false]* whether to permamenty remove entity's instance. If `true` is passed, it will just mark entity's instance as `removed` and it won't be visible by select observables (listened above) until it will be restored by [restoreRemoved](#restoreRemoved).
 - `optimistic: boolean` - *[optional] [default: false]* whether to use optimistic strategy. More detailed [here](https://github.com/egorgrushin/painless-redux/wiki/Optimistic)
 
+<a name="removeListRemote_observable"></a>
+
+```typescript
+    removeListRemote$<R>(
+        ids: Id[],
+        observable$: Observable<R>,
+        options?: EntityRemoveListOptions,
+    ): Observable<R>;
+```
+
+This method will subscribe to `observable$` and remove entities' instances using [removeList](#removeList) method. It will also affect loading state using [setLoadingStateBus](#setLoadingStateBus). This method returns **cold** observable.
+
+`observable$: Observable<R>` - ***[required]*** observable to subscribe and remove on next
+
+`options: EntityRemoveListOptions` - *[optional]*
+
+- `safe: boolean` - *[optional] [default: false]* whether to permamenty remove entity's instance. If `true` is passed, it will just mark entity's instance as `removed` and it won't be visible by select observables (listened above) until it will be restored by [restoreRemovedList](#restoreRemovedList).
+- `optimistic: boolean` - *[optional] [default: false]* whether to use optimistic strategy. More detailed [here](https://github.com/egorgrushin/painless-redux/wiki/Optimistic)
